@@ -2,13 +2,7 @@
 name: DevDB Migration
 
 on:
-  workflow_dispatch:  
-  push:
-    branches:
-      - development
-    paths:
-      - 'VMCT.DbMigration/**'
-      - '.github/workflows/dev-db-migration.yml'
+  workflow_dispatch:
 
 jobs:
   migrate:

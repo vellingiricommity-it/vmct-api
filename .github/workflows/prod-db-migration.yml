@@ -2,13 +2,7 @@
 name: ProdDB Migration
 
 on:
-  workflow_dispatch:    
-  push:
-    branches:
-      - main
-    paths:
-      - 'VMCT.DbMigration/**'
-      - '.github/workflows/prod-db-migration.yml'
+  workflow_dispatch:
 
 jobs:
   migrate:

@@ -3,12 +3,6 @@ name: TestDB Migration
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - testing
-    paths:
-      - 'VMCT.DbMigration/**'
-      - '.github/workflows/test-db-migration.yml'
 
 jobs:
   migrate:
