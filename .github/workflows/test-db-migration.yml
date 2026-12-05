@@ -1,0 +1,38 @@
+
+name: TestDB Migration
+
+on:
+  push:
+    branches:
+      - testing
+    paths:
+      - 'VMCT.DbMigration/**'
+      - '.github/workflows/test-db-migration.yml'
+
+jobs:
+  migrate:
+    name: Run Testing DB Migration
+    runs-on: ubuntu-latest
+    environment: Testing
+
+    env:
+      DOTNET_ENVIRONMENT: Testing
+      ConnectionStrings__Default: ${{ secrets.VMCT_DB_CONNECTION }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore VMCT.DbMigration/VMCT.DbMigration.csproj
+
+      - name: Build
+        run: dotnet build VMCT.DbMigration/VMCT.DbMigration.csproj --configuration Release --no-restore
+
+      - name: Run migrations
+        run: dotnet run --project VMCT.DbMigration/VMCT.DbMigration.csproj --configuration Release --no-build
