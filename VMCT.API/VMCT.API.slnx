@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../VMCT.Application/VMCT.Application.csproj" />
+  <Project Path="../VMCT.DbMigration/VMCT.DbMigration.csproj" />
+  <Project Path="../VMCT.Domain/VMCT.Domain.csproj" />
+  <Project Path="../VMCT.Infrastructure/VMCT.Infrastructure.csproj" />
+  <Project Path="VMCT.API.csproj" />
+</Solution>
