@@ -1,0 +1,38 @@
+
+name: DevDB Migration
+
+on:
+  push:
+    branches:
+      - development
+    paths:
+      - 'VMCT.DbMigration/**'
+      - '.github/workflows/dev-db-migration.yml'
+
+jobs:
+  migrate:
+    name: Run Development DB Migration
+    runs-on: ubuntu-latest
+    environment: Development
+
+    env:
+      DOTNET_ENVIRONMENT: Development
+      ConnectionStrings__Default: ${{ secrets.VMCT_DB_CONNECTION }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore VMCT.DbMigration/VMCT.DbMigration.csproj
+
+      - name: Build
+        run: dotnet build VMCT.DbMigration/VMCT.DbMigration.csproj --configuration Release --no-restore
+
+      - name: Run migrations
+        run: dotnet run --project VMCT.DbMigration/VMCT.DbMigration.csproj --configuration Release --no-build
