@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VMCT.Domain\VMCT.Domain.csproj" />
+    <ProjectReference Include="..\VMCT.Infrastructure\VMCT.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -17,6 +17,9 @@
 Thumbs.db
 .DS_Store
 
+# Local-only application settings
+VMCT.API/appsettings.Local.json
+
 # NuGet
 *.nupkg
 *.snupkg
