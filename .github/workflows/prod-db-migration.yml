@@ -2,12 +2,7 @@
 name: ProdDB Migration
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'VMCT.DbMigration/**'
-      - '.github/workflows/prod-db-migration.yml'
+  workflow_dispatch:
 
 jobs:
   migrate:
@@ -35,4 +30,4 @@ jobs:
         run: dotnet build VMCT.DbMigration/VMCT.DbMigration.csproj --configuration Release --no-restore
 
       - name: Run migrations
-        run: dotnet run --project VMCT.DbMigration/VMCT.DbMigration.csproj --configuration Release --no-build
+        run: dotnet run --project VMCT.DbMigration/VMCT.DbMigration.csproj --configuration Release --no-build --no-launch-profile
