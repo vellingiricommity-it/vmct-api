@@ -17,9 +17,8 @@ public sealed class LoginCommandHandler(
 {
     public async Task<LoginResponse?> Handle(LoginCommand request, CancellationToken cancellationToken)
     {
-        var normalizedIdentifier = LoginIdentifier.Normalize(request.LoginIdentifier);
         var user = await users.FirstOrDefaultAsync(
-            candidate => candidate.NormalizedLoginIdentifier == normalizedIdentifier, cancellationToken);
+            candidate => candidate.LoginIdentifier == request.LoginIdentifier, cancellationToken);
         if (user is null || !user.IsActive || string.IsNullOrEmpty(user.PasswordHash) ||
             !passwordHasher.Verify(user.PasswordHash, request.Password))
         {

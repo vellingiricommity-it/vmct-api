@@ -22,9 +22,8 @@ public sealed class UpdateUserCommandValidator : AbstractValidator<UpdateUserCom
             .WithMessage("Enter a valid email address or phone number.")
             .MustAsync(async (command, identifier, cancellationToken) =>
             {
-                var normalizedIdentifier = LoginIdentifier.Normalize(identifier);
                 return !await users.AnyAsync(candidate =>
-                    candidate.NormalizedLoginIdentifier == normalizedIdentifier && candidate.Id != command.Id,
+                    candidate.LoginIdentifier == identifier && candidate.Id != command.Id,
                     cancellationToken);
             })
             .WithMessage("An account with this email address or phone number already exists.")

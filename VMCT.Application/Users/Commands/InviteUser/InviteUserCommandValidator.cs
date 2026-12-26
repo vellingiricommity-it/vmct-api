@@ -21,9 +21,8 @@ public sealed class InviteUserCommandValidator : AbstractValidator<InviteUserCom
             .WithMessage("Enter a valid email address or phone number.")
             .MustAsync(async (identifier, cancellationToken) =>
             {
-                var normalizedIdentifier = LoginIdentifier.Normalize(identifier);
                 return !await users.AnyAsync(
-                    user => user.NormalizedLoginIdentifier == normalizedIdentifier, cancellationToken);
+                    user => user.LoginIdentifier == identifier, cancellationToken);
             })
             .WithMessage("An account with this email address or phone number already exists.")
             .WithErrorCode("LoginIdentifierAlreadyExists");
