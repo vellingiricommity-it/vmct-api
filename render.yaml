@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vmct-api-development
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./VMCT.API/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: VMCT_DB_CONNECTION
+        sync: false
+      - key: VMCT_CORS
+        sync: false
+      - key: VMCT_JWT_SIGNING_KEY
+        generateValue: true
+
